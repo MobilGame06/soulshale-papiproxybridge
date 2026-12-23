@@ -108,17 +108,17 @@ dependencies = [
 
 [[package]]
 name = "soulshale-abi"
-version = "0.1.0-beta.35"
-source = "git+https://github.com/hthoene/soulshale?tag=v0.1.0-beta.35%2Bmc26.4.1#aacfa7387aff68ea898e3b6a072ccfb309949f11"
+version = "0.1.0-beta.37"
+source = "git+https://github.com/hthoene/soulshale?tag=v0.1.0-beta.37%2Bmc26.4.1#00a313a416aa18d40f03d2a37bdf4c0bc885a3bd"
 
 [[package]]
 name = "soulshale-keys"
 version = "1.0.0"
-source = "git+https://github.com/hthoene/soulshale?tag=v0.1.0-beta.35%2Bmc26.4.1#aacfa7387aff68ea898e3b6a072ccfb309949f11"
+source = "git+https://github.com/hthoene/soulshale?tag=v0.1.0-beta.37%2Bmc26.4.1#00a313a416aa18d40f03d2a37bdf4c0bc885a3bd"
 
 [[package]]
 name = "soulshale-papiproxybridge"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "serde",
  "serde_json",
@@ -129,7 +129,7 @@ dependencies = [
 [[package]]
 name = "soulshale-plugin"
 version = "1.0.1"
-source = "git+https://github.com/hthoene/soulshale?tag=v0.1.0-beta.35%2Bmc26.4.1#aacfa7387aff68ea898e3b6a072ccfb309949f11"
+source = "git+https://github.com/hthoene/soulshale?tag=v0.1.0-beta.37%2Bmc26.4.1#00a313a416aa18d40f03d2a37bdf4c0bc885a3bd"
 dependencies = [
  "soulshale-abi",
  "soulshale-keys",
