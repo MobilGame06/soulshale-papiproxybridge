@@ -4,6 +4,11 @@
 
 Initial version.
 
+### Fixed
+
+- A `config.toml` that cannot be read at start logs the real reason and uses the defaults.
+- The oversized-frame warning reports the real frame limit.
+
 ### Added
 
 - Backend half of PAPIProxyBridge for Soulshale: answers `papiproxybridge:format-request` and
@@ -17,3 +22,7 @@ Initial version.
 - Per-connection rate limit, size caps, no reply for unknown players.
 - `/papiproxybridge` (alias `/ppb`): `status`, `reload`, `debug [on|off]`; permission
   `soulshale-papiproxybridge.admin` (op).
+
+### Tests
+
+- About 120 edge-case tests: codec boundaries, truncation and fuzz, JSON escaping over all code points, rate limiter, handler decision paths, config parsing and a documentation audit.

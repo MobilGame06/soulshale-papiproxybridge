@@ -102,7 +102,7 @@ impl fmt::Display for CodecError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             CodecError::Truncated => f.write_str("truncated frame"),
-            CodecError::FrameTooLarge => f.write_str("frame larger than 65553 bytes"),
+            CodecError::FrameTooLarge => write!(f, "frame larger than {MAX_FRAME} bytes"),
             CodecError::BadVersion(v) => write!(
                 f,
                 "Invalid version: {v}. Make sure you are using the latest version of \
@@ -342,6 +342,12 @@ pub fn component_json(text: &str) -> String {
     out
 }
 
+fn push_unicode_escape(out: &mut String, unit: u32) {
+    use std::fmt::Write;
+    // Writing to a String cannot fail.
+    let _ = write!(out, "\\u{unit:04x}");
+}
+
 /// Escapes a string like the JSON writer of the real library: `"` `\`, the short escapes
 /// `\n \r \t \b \f`, other control characters below 0x20 as `\u00xx`, and U+2028 and U+2029.
 /// Nothing else is escaped (`< > & = '`, DEL, non-ASCII and `§` stay raw).
@@ -355,10 +361,8 @@ pub fn json_escape_into(text: &str, out: &mut String) {
             '\t' => out.push_str("\\t"),
             '\u{8}' => out.push_str("\\b"),
             '\u{c}' => out.push_str("\\f"),
-            '\u{2028}' | '\u{2029}' => {
-                out.push_str(&format!("\\u{:04x}", u32::from(c)));
-            }
-            c if u32::from(c) < 0x20 => out.push_str(&format!("\\u{:04x}", u32::from(c))),
+            '\u{2028}' | '\u{2029}' => push_unicode_escape(out, u32::from(c)),
+            c if u32::from(c) < 0x20 => push_unicode_escape(out, u32::from(c)),
             c => out.push(c),
         }
     }

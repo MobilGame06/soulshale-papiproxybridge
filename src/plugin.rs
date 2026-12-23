@@ -71,7 +71,7 @@ impl Host for SdkHost {
 }
 
 /// Reads `config.toml` (bounded). A missing file is the default text.
-fn read_config_text(dir: &Path) -> Result<String, String> {
+pub(crate) fn read_config_text(dir: &Path) -> Result<String, String> {
     use std::io::Read;
     let path = dir.join("config.toml");
     let meta = match std::fs::metadata(&path) {
@@ -182,7 +182,10 @@ impl ConcurrentPlugin for Bridge {
         };
         let parsed = match text {
             Ok(t) => config::parse_or_default(&t),
-            Err(e) => config::parse_or_default(&format!("= {e}")),
+            Err(e) => config::Parsed {
+                config: Config::default(),
+                notes: vec![format!("{e}; using the built-in defaults")],
+            },
         };
         for note in &parsed.notes {
             soulshale_plugin::warn!("{note}");

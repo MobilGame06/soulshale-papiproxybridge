@@ -25,7 +25,8 @@ use crate::ratelimit::RateLimiter;
 pub trait Host: Send + Sync {
     /// Whether the player is online on this server.
     fn is_online(&self, player: u128) -> bool;
-    /// Resolves the placeholders of `text` for the player (`None`: no player).
+    /// Resolves the placeholders of `text` for the player (`None`: no player). Not called with
+    /// any handler lock held, so it may call back into the handler.
     ///
     /// # Errors
     /// The host's reason.
@@ -263,7 +264,11 @@ impl Handler {
             return self.drop_it(Skip::RateLimited);
         }
         if data.len() > MAX_FRAME {
-            self.warn_limited(host, now_ms, "dropped a frame larger than 65553 bytes");
+            self.warn_limited(
+                host,
+                now_ms,
+                &format!("dropped a frame larger than {MAX_FRAME} bytes"),
+            );
             return self.drop_it(Skip::Malformed);
         }
         let frame = match codec::parse_frame(data) {

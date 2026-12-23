@@ -9,11 +9,11 @@
 use serde_json::Value;
 
 use crate::codec::{self, COMPONENT_REQUEST, FORMAT_REQUEST};
-use crate::config::Config;
+use crate::config::{Config, MAX_REQUEST_CHARS_LIMIT};
 use crate::handler::Handler;
 use crate::handler::mock::Mock;
 
-fn unhex(s: &str) -> Vec<u8> {
+pub(crate) fn unhex(s: &str) -> Vec<u8> {
     (0..s.len() / 2)
         .map(|i| u8::from_str_radix(&s[2 * i..2 * i + 2], 16).unwrap())
         .collect()
@@ -31,7 +31,7 @@ fn valid(v: &Value, which: &str) -> bool {
     v[format!("wire_valid_{which}")].as_bool() == Some(true)
 }
 
-fn check(v: &Value) {
+pub(crate) fn check(v: &Value) {
     let name = text(v, "name").unwrap_or("?");
     let lossy = v["lossy"].as_bool() == Some(true);
     let requester = uuid(v, "player");
@@ -51,12 +51,16 @@ fn check(v: &Value) {
     if lossy {
         return;
     }
-    let formatted = text(v, "formatted").unwrap();
+    // Entries whose Java side failed to write a request (`writeUTF` threw) carry no frames.
+    let (Some(formatted), Some(request_hex)) = (text(v, "formatted"), text(v, "hex_request_frame"))
+    else {
+        return;
+    };
     if let Some(j) = text(v, "component_json") {
         assert_eq!(codec::component_json(formatted), j, "{name}: json");
     }
     // The whole handler: request in, answer frames out, compared with the Java bytes.
-    let request = unhex(text(v, "hex_request_frame").unwrap());
+    let request = unhex(request_hex);
     for (channel, which, response_hex) in [
         (
             FORMAT_REQUEST,
@@ -74,10 +78,23 @@ fn check(v: &Value) {
         }
         let m = Mock::with_online(&[requester, format_for]);
         *m.fixed.lock().unwrap() = Some(formatted.to_owned());
-        let h = Handler::new(Config::default());
+        // The most permissive request limit the config allows. The original has no such limit,
+        // so longer requests are the one intended difference: they get no answer.
+        let config = Config {
+            max_request_chars: MAX_REQUEST_CHARS_LIMIT,
+            requests_per_second: 0,
+            ..Config::default()
+        };
+        let too_long = text(v, "message")
+            .is_some_and(|t| t.chars().count() > MAX_REQUEST_CHARS_LIMIT as usize);
+        let h = Handler::new(config);
         // The proxy sends on the connection of the player to format for.
         h.handle(&m, format_for, channel, &request, 0);
         let sent = m.sent.lock().unwrap();
+        if too_long {
+            assert!(sent.is_empty(), "{name}: {channel} over the request limit");
+            continue;
+        }
         assert_eq!(sent.len(), 1, "{name}: {channel}");
         assert_eq!(
             sent[0].2,

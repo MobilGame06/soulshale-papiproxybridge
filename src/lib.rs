@@ -18,4 +18,13 @@ pub mod ratelimit;
 #[cfg(test)]
 mod golden_tests;
 
+#[cfg(test)]
+mod edge_a_tests;
+
+#[cfg(test)]
+mod edge_b_tests;
+
+#[cfg(test)]
+mod edge_c_tests;
+
 soulshale_plugin::export_plugin!(concurrent plugin::Bridge);

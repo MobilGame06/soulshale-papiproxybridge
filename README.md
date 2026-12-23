@@ -26,6 +26,14 @@ End to end with Velocity 4.4.1, the original PAPIProxyBridge 1.8.4 Velocity jar 
 backend, quotes, backslashes and umlauts survived) in about 90 to 190 ms. The frames also match
 the output of the real Java classes byte for byte.
 
+For comparison the same proxy was also run in front of a Paper backend with the original Bukkit
+jar of PAPIProxyBridge and PlaceholderAPI 2.12.3. Both kinds of backend can sit behind one proxy.
+
+The players in these runs were a headless bot that speaks the Minecraft protocol, not a real
+Minecraft client: there was no real Minecraft client in any test. BungeeCord was not run, only
+the protocol it shares with Velocity is covered. See [the FAQ](docs/FAQ.md#how-do-i-test-it-with-a-proxy)
+for how to repeat the test.
+
 ## Commands and permission
 
 | Command | What it does |
@@ -46,12 +54,13 @@ backends have the bridge.
 
 Only the two request channels are handled. A connection may only act for the player who owns
 it, size and rate are limited, a request that names an unknown player is ignored and hostile
-input never panics. See `docs/PROTOCOL.md` and `docs/CONFIG.md`.
+input never panics. See [docs/PROTOCOL.md](docs/PROTOCOL.md) and [docs/CONFIG.md](docs/CONFIG.md).
 
 ## Docs
 
-`docs/PROTOCOL.md`, `docs/CONFIG.md`, `docs/TROUBLESHOOTING.md`, `docs/FAQ.md`,
-`docs/ARCHITECTURE.md`.
+[Protocol](docs/PROTOCOL.md), [configuration](docs/CONFIG.md),
+[troubleshooting](docs/TROUBLESHOOTING.md), [FAQ](docs/FAQ.md),
+[architecture](docs/ARCHITECTURE.md).
 
 ## License
 
