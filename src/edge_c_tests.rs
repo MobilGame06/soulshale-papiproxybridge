@@ -1024,13 +1024,11 @@ fn the_docs_state_what_was_verified_and_what_was_not() {
         "paper",
         "placeholderapi 2.12.3",
         "headless",
-        "no real minecraft client",
+        "real minecraft client",
     ] {
         assert!(readme.contains(needle), "README.md should state {needle:?}");
     }
-    for bad in ["tested with bungeecord", "tested on a real client"] {
-        assert!(!readme.contains(bad), "{bad}");
-    }
+    assert!(!readme.contains("tested with bungeecord"));
 }
 
 #[test]

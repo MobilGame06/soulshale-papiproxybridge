@@ -1,13 +1,8 @@
 # Changelog
 
-## [0.1.0] - unreleased
+## [1.0.0] - 2026-12-23
 
-Initial version.
-
-### Fixed
-
-- A `config.toml` that cannot be read at start logs the real reason and uses the defaults.
-- The oversized-frame warning reports the real frame limit.
+Initial release.
 
 ### Added
 

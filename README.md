@@ -8,6 +8,11 @@ proxy plugin sends a request over plugin messages, the plugin on the backend ser
 placeholders and answers. This plugin is that backend plugin for Soulshale. It speaks the same
 protocol, so the unmodified proxy plugin works with a Soulshale backend.
 
+Version `1.0.0` (see the [changelog](CHANGELOG.md)), built against the Soulshale plugin SDK
+`0.1.0-beta.35` for Minecraft `26.4.1`, plugin API `1.0`. Download the `.soul` package from the
+[releases](https://github.com/MobilGame06/soulshale-papiproxybridge/releases); `SHA256SUMS` lets
+you verify it.
+
 ## Install
 
 1. Put the `.soul` file in `plugins/` of the Soulshale backend server and start it once.
@@ -29,9 +34,10 @@ the output of the real Java classes byte for byte.
 For comparison the same proxy was also run in front of a Paper backend with the original Bukkit
 jar of PAPIProxyBridge and PlaceholderAPI 2.12.3. Both kinds of backend can sit behind one proxy.
 
-The players in these runs were a headless bot that speaks the Minecraft protocol, not a real
-Minecraft client: there was no real Minecraft client in any test. BungeeCord was not run, only
-the protocol it shares with Velocity is covered. See [the FAQ](docs/FAQ.md#how-do-i-test-it-with-a-proxy)
+The automated runs used a headless bot that speaks the Minecraft protocol. The author also
+checked the plugin on their own network (Velocity, a Soulshale lobby and a Paper server) with a
+real Minecraft client. BungeeCord was not run, only the protocol it shares with Velocity is
+covered. See [the FAQ](docs/FAQ.md#how-do-i-test-it-with-a-proxy)
 for how to repeat the test.
 
 ## Commands and permission
