@@ -1,0 +1,58 @@
+# soulshale-papiproxybridge
+
+The backend half of [PAPIProxyBridge](https://github.com/WiIIiam278/PAPIProxyBridge) for
+[Soulshale](https://github.com/hthoene/soulshale) servers.
+
+The original plugin lets a proxy (Velocity or BungeeCord) use PlaceholderAPI placeholders: the
+proxy plugin sends a request over plugin messages, the plugin on the backend server resolves the
+placeholders and answers. This plugin is that backend plugin for Soulshale. It speaks the same
+protocol, so the unmodified proxy plugin works with a Soulshale backend.
+
+## Install
+
+1. Put the `.soul` file in `plugins/` of the Soulshale backend server and start it once.
+2. Install the original PAPIProxyBridge plugin on the proxy (the Velocity or BungeeCord jar).
+3. Make sure the proxy forwards plugin messages to the backend (it does by default).
+4. Run `/papiproxybridge status` on the backend after a request to see the counters.
+
+Placeholders are resolved by the host: any plugin that registers placeholders with Soulshale
+(for example `soulshale-veinminer`) is available to the proxy.
+
+## Tested
+
+End to end with Velocity 4.4.1, the original PAPIProxyBridge 1.8.4 Velocity jar and a Soulshale
+`0.1.0-beta.36` backend behind modern forwarding: format and component requests were answered
+(`Hello %player_name%` gave the player name, the handshake gave `confirmed`, `servers` detected the
+backend, quotes, backslashes and umlauts survived) in about 90 to 190 ms. The frames also match
+the output of the real Java classes byte for byte.
+
+## Commands and permission
+
+| Command | What it does |
+| --- | --- |
+| `/papiproxybridge`, `/ppb` | Same as `status` |
+| `/ppb status` | State, counters (requests, answered, errors, dropped), limits |
+| `/ppb reload` | Reads `config.toml` again; a broken file changes nothing |
+| `/ppb debug [on\|off]` | One log line per request |
+
+Permission `soulshale-papiproxybridge.admin` (operators by default).
+
+## Placeholder
+
+`%papiproxybridge_handshake%` resolves to `confirmed`. The proxy uses it to find out which
+backends have the bridge.
+
+## Security
+
+Only the two request channels are handled. A connection may only act for the player who owns
+it, size and rate are limited, a request that names an unknown player is ignored and hostile
+input never panics. See `docs/PROTOCOL.md` and `docs/CONFIG.md`.
+
+## Docs
+
+`docs/PROTOCOL.md`, `docs/CONFIG.md`, `docs/TROUBLESHOOTING.md`, `docs/FAQ.md`,
+`docs/ARCHITECTURE.md`.
+
+## License
+
+Apache-2.0. The wire protocol follows PAPIProxyBridge by William278 (Apache-2.0).

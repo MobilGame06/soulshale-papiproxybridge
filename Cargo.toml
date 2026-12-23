@@ -1,0 +1,23 @@
+[package]
+name = "soulshale-papiproxybridge"
+version = "0.1.0"
+license = "Apache-2.0"
+edition = "2024"
+rust-version = "1.99"
+repository = "https://github.com/MobilGame06/soulshale-papiproxybridge"
+description = "Backend half of PAPIProxyBridge for Soulshale: answers PlaceholderAPI requests of the original proxy plugin."
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+soulshale-plugin = { git = "https://github.com/hthoene/soulshale", tag = "v0.1.0-beta.35+mc26.4.1" }
+serde = { version = "1", features = ["derive"] }
+toml = "1"
+
+[dev-dependencies]
+serde_json = "1"
+
+[profile.release]
+panic = "unwind"

@@ -1,0 +1,10 @@
+id = "soulshale-papiproxybridge"
+name = "SoulshalePapiProxyBridge"
+version = "0.1.0"
+api = "1.0"
+library = "soulshale_papiproxybridge"
+threading = "concurrent"
+uses = ["files"]
+description = "Backend half of PAPIProxyBridge for Soulshale: answers PlaceholderAPI requests of the original proxy plugin."
+authors = ["MobilGame06"]
+website = "https://github.com/MobilGame06/soulshale-papiproxybridge"
