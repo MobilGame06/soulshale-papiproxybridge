@@ -4,7 +4,7 @@
 
 ### Changed
 
-- Built against the Soulshale beta.37 SDK; needs beta.37 or newer.
+- Built against the Soulshale beta.38 SDK; needs beta.38 or newer.
 
 ## [1.0.0] - 2026-12-23
 

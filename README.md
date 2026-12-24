@@ -9,11 +9,13 @@ placeholders and answers. This plugin is that backend plugin for Soulshale. It s
 protocol, so the unmodified proxy plugin works with a Soulshale backend.
 
 Version `1.0.1` (see the [changelog](CHANGELOG.md)), built against the Soulshale plugin SDK
-`0.1.0-beta.37` for Minecraft `26.4.1`, plugin API `1.0`. It needs Soulshale beta.37 or newer:
-plugins built on the beta.37 SDK do not load on older servers (a beta.36 server refuses them with
+`0.1.0-beta.38` for Minecraft `26.4.1`, plugin API `1.0`. It needs Soulshale beta.38 or newer:
+plugins built on the beta.38 SDK do not load on older servers (an older server may refuse them with
 `load failed (status 2)`). Download the `.soul` package from the
 [releases](https://github.com/MobilGame06/soulshale-papiproxybridge/releases); `SHA256SUMS` lets
 you verify it.
+
+The plugin-list entry and icon are in `soulshale-plugin.toml` and `assets/icon.png`.
 
 ## Install
 
