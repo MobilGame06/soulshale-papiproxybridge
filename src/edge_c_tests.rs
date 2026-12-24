@@ -926,9 +926,9 @@ fn plugin_toml_agrees_with_cargo_and_the_workflows() {
         cargo["dependencies"]["soulshale-plugin"]["tag"]
             .as_str()
             .unwrap()
-            .contains("0.1.0-beta.35")
+            .contains("0.1.0-beta.38")
     );
-    assert!(release.contains("0.1.0-beta.35"));
+    assert!(release.contains("0.1.0-beta.38"));
 }
 
 #[test]
@@ -1021,6 +1021,7 @@ fn the_docs_state_what_was_verified_and_what_was_not() {
         "velocity 4.4.1",
         "papiproxybridge 1.8.4",
         "0.1.0-beta.36",
+        "0.1.0-beta.37",
         "paper",
         "placeholderapi 2.12.3",
         "headless",

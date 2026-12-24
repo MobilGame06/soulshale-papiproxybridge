@@ -8,10 +8,14 @@ proxy plugin sends a request over plugin messages, the plugin on the backend ser
 placeholders and answers. This plugin is that backend plugin for Soulshale. It speaks the same
 protocol, so the unmodified proxy plugin works with a Soulshale backend.
 
-Version `1.0.0` (see the [changelog](CHANGELOG.md)), built against the Soulshale plugin SDK
-`0.1.0-beta.35` for Minecraft `26.4.1`, plugin API `1.0`. Download the `.soul` package from the
+Version `1.0.1` (see the [changelog](CHANGELOG.md)), built against the Soulshale plugin SDK
+`0.1.0-beta.38` for Minecraft `26.4.1`, plugin API `1.0`. It needs Soulshale beta.38 or newer:
+plugins built on the beta.38 SDK do not load on older servers (an older server may refuse them with
+`load failed (status 2)`). Download the `.soul` package from the
 [releases](https://github.com/MobilGame06/soulshale-papiproxybridge/releases); `SHA256SUMS` lets
 you verify it.
+
+The plugin-list entry and icon are in `soulshale-plugin.toml` and `assets/icon.png`.
 
 ## Install
 
@@ -30,6 +34,10 @@ End to end with Velocity 4.4.1, the original PAPIProxyBridge 1.8.4 Velocity jar 
 (`Hello %player_name%` gave the player name, the handshake gave `confirmed`, `servers` detected the
 backend, quotes, backslashes and umlauts survived) in about 90 to 190 ms. The frames also match
 the output of the real Java classes byte for byte.
+
+Version 1.0.1 was run again on Soulshale `0.1.0-beta.37` with the headless bot only (no proxy):
+six format and component requests were answered, none failed or were dropped. The Velocity run
+above was done on beta.36 with version 1.0.0.
 
 For comparison the same proxy was also run in front of a Paper backend with the original Bukkit
 jar of PAPIProxyBridge and PlaceholderAPI 2.12.3. Both kinds of backend can sit behind one proxy.
